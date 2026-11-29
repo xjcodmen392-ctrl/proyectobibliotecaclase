@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal</title>
+    <link rel="stylesheet" href="{% static 'css/catalogo.css' %}">
+</head>
+
+<body>
+    <h1>Principal</h1>
+
+    <!-- AUTORES -->
+    <h2>Autores</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ir a autor</th>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Nacionalidad</th>
+                <th>Fecha de nacimiento</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for autor in autores %}
+
+            <tr>
+
+                <td><a href="{% url 'autor' pk=autor.pk %}">Ir a autor</a></td>
+                <td>{{autor.pk}}</td>
+                <td>{{autor.nombre}}</td>
+                <td>{{autor.apellidos}}</td>
+                <td>{{autor.nacionalidad}}</td>
+                <td>{{autor.fecha_nacimiento|date:"d-m-Y"}}</td>
+
+            </tr>
+
+
+            {% empty %}
+            <tr>
+                <td>Sin registros</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- EDITORIALES -->
+    <h2>Editoriales</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ir a editorial</th>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Sitio Web</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for editorial in editoriales %}
+            <tr>
+
+                <td><a href="{% url 'editorial' pk=editorial.pk %}">Ir a editorial</a></td>
+                <td>{{editorial.pk}}</td>
+                <td>{{editorial.nombre}}</td>
+                <td>{{editorial.email}}</td>
+                <td>{{editorial.sitio_web}}</td>
+
+            </tr>
+
+
+            {% empty %}
+            <tr>
+                <td>Sin registros</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- LIBROS -->
+    <h2>Libros</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ir a libro</th>
+                <th>ID</th>
+                <th>Título</th>
+                <th>ISBN</th>
+                <th>Precio</th>
+                <th>Disponibilidad</th>
+                <th>Fecha de publicación</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for libro in libros %}
+
+            <tr>
+                <td><a href="{% url 'libro' pk=libro.pk %}">Ir a libro</a></td>
+                <td>{{libro.pk}}</td>
+                <td>{{libro.titulo}}</td>
+                <td>{{libro.ISBN}}</td>
+                <td>{{libro.precio}}</td>
+
+                {% if libro.disponible %}
+                <td class="disponible">Disponible</td>
+                {% else %}
+                <td class="no-disponible">No disponible</td>
+                {% endif %}
+                <td>{{libro.fecha_publicacion|date:"d-m-Y"}}</td>
+
+            </tr>
+
+
+            {% empty %}
+            <tr>
+                <td>Sin registros</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- PERFILES -->
+    <h2>Perfiles</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ir a perfil</th>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Teléfono</th>
+                <th>Observaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for perfil in perfiles %}
+
+            <tr>
+                <td><a href="{% url 'perfil' pk=perfil.pk %}">Ir a perfil</a></td>
+                <td>{{perfil.pk}}</td>
+                <td>{{perfil.usuario}}</td>
+                <td>{{perfil.telefono}}</td>
+                <td>{{perfil.observaciones}}</td>
+
+            </tr>
+
+
+            {% empty %}
+            <tr>
+                <td>Sin registros</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- PRESTAMOS -->
+    <h2>Préstamos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ir a préstamo</th>
+                <th>ID</th>
+                <th>Libro</th>
+                <th>Usuario</th>
+                <th>Fecha de préstamo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prestamo in prestamos %}
+
+            <tr>
+                <td><a href="{% url 'prestamo' pk=prestamo.pk %}">Ir a préstamo</a></td>
+                <td>{{prestamo.pk}}</td>
+                <td>{{prestamo.libro.titulo}}</td>
+                <td>{{prestamo.usuario}}</td>
+                <td>{{prestamo.fecha_prestamo|date:"d-m-Y"}}</td>
+                {% if prestamo.fecha_devolucion %}
+                <td>Devuelto ({{prestamo.fecha_devolucion|date:"d-m-Y"}})</td>
+                {% else %}
+                <td>Prestado</td>
+                {% endif %}
+            </tr>
+
+
+            {% empty %}
+            <tr>
+                <td>Sin registros</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>
