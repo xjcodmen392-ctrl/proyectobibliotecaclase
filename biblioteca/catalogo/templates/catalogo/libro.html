@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,26 +6,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Libro</title>
+    <link rel="stylesheet" href="{% static 'css/catalogo.css' %}">
 </head>
 
 <body>
     <h1>{{libro.titulo}}</h1>
-    <h2>ISBN</h2>
-    <p>{{libro.isbn}}</p>
 
-    <h2>Precio</h2>
-    <p>{{libro.precio}}€</p>
+    <h2>Información del libro</h2>
 
-    <h2>Disponible</h2>
+    <p><strong>ISBN:</strong> {{libro.isbn}}</p>
+
+    <p><strong>Precio:</strong> {{libro.precio}}€</p>
+
     {% if libro.disponible %}
-    <p>El libro está disponible</p>
+    <p class="disponible"><strong>Estado:</strong> Disponible</p>
     {% else %}
-    <p>El libro ha sido prestado</p>
+    <p class="no-disponible"><strong>Estado:</strong> Prestado</p>
     {% endif %}
 
-    <h2>Publicación</h2>
-
-    <p>El libro fue publicado el {{libro.fecha_publicacion.month}}</p>
+    <p><strong>Fecha de publicación:</strong> {{libro.fecha_publicacion|date:"d-m-Y"}}</p>
 
     <h2>Editorial</h2>
     <ul>

@@ -1,4 +1,7 @@
-/* Reset básico */
+/* =========================
+   GENERAL
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,98 +9,147 @@
 }
 
 body {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: #f4f7fb;
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f4f7fb;
     color: #333;
     padding: 30px;
+    line-height: 1.6;
 }
 
-/* Título principal */
 h1 {
-    text-align: center;
-    margin-bottom: 40px;
     color: #1e3a5f;
-    font-size: 3rem;
+    margin-bottom: 20px;
 }
 
-/* Títulos de secciones */
 h2 {
-    margin-top: 40px;
-    margin-bottom: 15px;
     color: #2563eb;
-    border-left: 6px solid #2563eb;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    border-left: 5px solid #2563eb;
     padding-left: 10px;
 }
 
-/* Tablas */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 40px;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+h3 {
+    margin-top: 25px;
 }
 
-thead {
-    background: #2563eb;
-    color: white;
-}
+/* =========================
+   ENLACES
+========================= */
 
-th {
-    padding: 15px;
-    text-align: left;
-}
-
-td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-tbody tr:nth-child(even) {
-    background-color: #f9fafb;
-}
-
-tbody tr:hover {
-    background-color: #dbeafe;
-    transition: 0.2s;
-}
-
-/* Enlaces */
 a {
-    text-decoration: none;
-    background: #2563eb;
     color: white;
-    padding: 6px 12px;
+    background-color: #2563eb;
+    text-decoration: none;
+    padding: 8px 12px;
     border-radius: 6px;
-    font-size: 0.9rem;
     transition: 0.2s;
 }
 
 a:hover {
-    background: #1d4ed8;
+    background-color: #1d4ed8;
 }
 
-/* Estados */
+/* =========================
+   TABLAS
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-bottom: 30px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: #2563eb;
+    color: white;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+tbody tr:hover {
+    background-color: #dbeafe;
+}
+
+/* =========================
+   LISTAS
+========================= */
+
+ul {
+    background: white;
+    padding: 15px 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* =========================
+   PÁRRAFOS DE DATOS
+========================= */
+
+p {
+    margin-bottom: 10px;
+}
+
+strong {
+    color: #1e3a5f;
+}
+
+/* =========================
+   ESTADOS
+========================= */
+
 .disponible {
-    color: green;
+    color: #16a34a;
     font-weight: bold;
 }
 
 .no-disponible {
-    color: red;
+    color: #dc2626;
     font-weight: bold;
 }
 
-/* Responsive */
-@media (max-width: 1200px) {
+/* =========================
+   CAJAS DE INFORMACIÓN
+========================= */
+
+.info {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
     body {
-        padding: 10px;
+        padding: 15px;
     }
 
     table {
         display: block;
         overflow-x: auto;
     }
+
 }
